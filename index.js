@@ -62,24 +62,41 @@ document.addEventListener('DOMContentLoaded', () => {
     // 3. Validação e Envio do Formulário de Contato
     const formContato = document.getElementById('form-contato');
 
-    formContato.addEventListener('submit', (e) => {
-        e.preventDefault(); // Impede o recarregamento da página
+    formContato.addEventListener('submit', async (e) => {
+        e.preventDefault();
 
-        // Captura os dados digitados
-        const nome = document.getElementById('nome').value;
-        const email = document.getElementById('email').value;
-        const mensagem = document.getElementById('mensagem').value;
+        const nome     = document.getElementById('nome').value.trim();
+        const email    = document.getElementById('email').value.trim();
+        const mensagem = document.getElementById('mensagem').value.trim();
 
-        // Validação simples extra
-        if (nome.trim() === '' || email.trim() === '' || mensagem.trim() === '') {
+        if (!nome || !email || !mensagem) {
             alert('Por favor, preencha todos os campos corretamente.');
             return;
         }
 
-        // Exibe um feedback de sucesso para o cliente
-        alert(`Obrigado pelo contato, ${nome}! Sua mensagem foi enviada com sucesso para o Sítio Urbano 5 Irmãos. Responderemos em breve.`);
+        // Monta os dados para envio
+        const formData = new FormData();
+        formData.append('access_key', '49f53944-e1e8-45b0-8380-94fe5b631e81'); // ← cole sua chave do Web3Forms
+        formData.append('name', nome);
+        formData.append('email', email);
+        formData.append('message', mensagem);
+        formData.append('subject', 'Novo contato — Sítio Urbano 5 Irmãos');
 
-        // Limpa o formulário
-        formContato.reset();
+        try {
+            const res = await fetch('https://api.web3forms.com/submit', {
+                method: 'POST',
+                body: formData
+            });
+
+            const data = await res.json();
+
+            if (data.success) {
+                alert(`Obrigado, ${nome}! Sua mensagem foi enviada com sucesso. Responderemos em breve.`);
+                formContato.reset();
+            } else {
+                alert('Erro ao enviar. Tente novamente ou entre em contato diretamente.');
+            }
+        } catch (err) {
+            alert('Erro de conexão. Verifique sua internet e tente novamente.');
+        }
     });
-});
