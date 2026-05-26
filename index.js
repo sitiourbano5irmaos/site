@@ -59,44 +59,39 @@ document.addEventListener('DOMContentLoaded', () => {
         });
     });
 
-    // 3. Validação e Envio do Formulário de Contato
-    const formContato = document.getElementById('form-contato');
+    const form = document.getElementById('form');
+    const submitBtn = form.querySelector('button[type="submit"]');
 
-    formContato.addEventListener('submit', async (e) => {
+    form.addEventListener('submit', async (e) => {
         e.preventDefault();
 
-        const nome     = document.getElementById('nome').value.trim();
-        const email    = document.getElementById('email').value.trim();
-        const mensagem = document.getElementById('mensagem').value.trim();
+        const formData = new FormData(form);
+        formData.append("access_key", "49f53944-e1e8-45b0-8380-94fe5b631e81");
 
-        if (!nome || !email || !mensagem) {
-            alert('Por favor, preencha todos os campos corretamente.');
-            return;
-        }
+        const originalText = submitBtn.textContent;
 
-        // Monta os dados para envio
-        const formData = new FormData();
-        formData.append('access_key', '49f53944-e1e8-45b0-8380-94fe5b631e81'); // ← cole sua chave do Web3Forms
-        formData.append('name', nome);
-        formData.append('email', email);
-        formData.append('message', mensagem);
-        formData.append('subject', 'Novo contato — Sítio Urbano 5 Irmãos');
+        submitBtn.textContent = "Sending...";
+        submitBtn.disabled = true;
 
         try {
-            const res = await fetch('https://api.web3forms.com/submit', {
-                method: 'POST',
+            const response = await fetch("https://api.web3forms.com/submit", {
+                method: "POST",
                 body: formData
             });
 
-            const data = await res.json();
+            const data = await response.json();
 
-            if (data.success) {
-                alert(`Obrigado, ${nome}! Sua mensagem foi enviada com sucesso. Responderemos em breve.`);
-                formContato.reset();
+            if (response.ok) {
+                alert("Success! Your message has been sent.");
+                form.reset();
             } else {
-                alert('Erro ao enviar. Tente novamente ou entre em contato diretamente.');
+                alert("Error: " + data.message);
             }
-        } catch (err) {
-            alert('Erro de conexão. Verifique sua internet e tente novamente.');
+
+        } catch (error) {
+            alert("Something went wrong. Please try again.");
+        } finally {
+            submitBtn.textContent = originalText;
+            submitBtn.disabled = false;
         }
     });
