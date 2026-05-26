@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Sítio Urbano 5 Irmãos</title>
+<link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+
+<header id="header">
+<div class="container header-container">
+<a href="#" class="logo">Sítio Urbano <span>5 Irmãos</span></a>
+<nav>
+<ul class="nav-links" id="nav-links">
+<li><a href="#home" class="active">Início</a></li>
+<li><a href="#sobre">Quem Somos</a></li>
+<li><a href="#atrativos">Atrativos</a></li>
+<li><a href="#contato">Contato</a></li>
+</ul>
+<button class="menu-toggle" id="menu-toggle" aria-label="Abrir Menu">
+<i class="fa-solid fa-bars"></i>
+</button>
+</nav>
+</div>
+</header>
+
+<section id="home" class="hero">
+<div class="hero-content">
+<h1>Bem-vindo ao Sítio Urbano 5 Irmãos</h1>
+<p>O aconchego do campo com a conveniência da cidade. O espaço perfeito para o seu lazer e eventos familiares.</p>
+<a href="#contato" class="btn">Agende uma Visita</a>
+</div>
+</section>
+
+<section id="sobre" class="section">
+<div class="container grid-2">
+<div class="about-text">
+<h2>Nossa História</h2>
+<p>O <strong>Sítio Urbano 5 Irmãos</strong> nasceu do sonho compartilhado de uma família que valoriza a união, a natureza e as boas memórias. Unindo a tranquilidade do ambiente rural à facilidade do acesso urbano, transformamos nosso espaço em um refúgio acolhedor.</p>
+<p>Seja para passar um final de semana relaxante ou para celebrar momentos especiais, nosso compromisso é oferecer uma experiência única de conexão com a natureza sem ir longe da cidade.</p>
+</div>
+<div class="about-img">
+<div class="placeholder-img"><i class="fa-solid fa-tree"></i></div>
+</div>
+</div>
+</section>
+
+<section id="atrativos" class="section bg-light">
+<div class="container text-center">
+<h2>O que Oferecemos</h2>
+<p class="subtitle">Estrutura completa para o seu conforto e diversão</p>
+
+<div class="cards-grid">
+<div class="card">
+<i class="fa-solid fa-swimming-pool card-icon"></i>
+<h3>Área de Lazer</h3>
+<p>Piscina ampla com área de descanso para aproveitar os dias de sol com total privacidade.</p>
+</div>
+<div class="card">
+<i class="fa-solid fa-utensils card-icon"></i>
+<h3>Espaço Gourmet</h3>
+<p>Churrasqueira completa, forno a lenha e quiosque estruturado para as suas refeições.</p>
+</div>
+<div class="card">
+<i class="fa-solid fa-champagne-glasses card-icon"></i>
+<h3>Salão de Festas</h3>
+<p>Ambiente coberto e perfeito para aniversários, casamentos e confraternizações.</p>
+</div>
+</div>
+</div>
+</section>
+
+<section id="contato" class="section">
+<div class="container grid-2">
+<div class="contact-info">
+<h2>Fale Conosco</h2>
+<p>Tem alguma dúvida ou quer reservar uma data? Entre em contato por um dos nossos canais de atendimento.</p>
+
+<div class="contact-item">
+<i class="fa-solid fa-phone"></i>
+<span>(55) 99999-9999</span>
+</div>
+<div class="contact-item">
+<i class="fa-solid fa-envelope"></i>
+<span>contato@sitio5irmaos.com</span>
+</div>
+<div class="contact-item">
+<i class="fa-solid fa-location-dot"></i>
+<span>Rua das Palmeiras, 500 - Zona Urbana</span>
+</div>
+</div>
+
+<div class="contact-form">
+<form id="form-contato">
+<div class="form-group">
+<label for="nome">Nome</label>
+<input type="text" id="nome" required placeholder="Seu nome completo">
+</div>
+<div class="form-group">
+<label for="email">E-mail</label>
+<input type="email" id="email" required placeholder="Seu melhor e-mail">
+</div>
+<div class="form-group">
+<label for="mensagem">Mensagem</label>
+<textarea id="mensagem" rows="4" required placeholder="Como podemos ajudar você?"></textarea>
+</div>
+<button type="submit" class="btn btn-block">Enviar Mensagem</button>
+</form>
+</div>
+</div>
+</section>
+
+<footer>
+<div class="container footer-container">
+<p>&copy; 2026 Sítio Urbano 5 Irmãos. Todos os direitos reservados.</p>
+<div class="social-icons">
+<a href="#" aria-label="Facebook"><i class="fa-brands fa-facebook"></i></a>
+<a href="#" aria-label="Instagram"><i class="fa-brands fa-instagram"></i></a>
+<a href="#" aria-label="WhatsApp"><i class="fa-brands fa-whatsapp"></i></a>
+</div>
+</div>
+</footer>
+
+<script src="script.js"></script>
+</body>
+</html>

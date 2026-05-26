@@ -1,0 +1,756 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sítio Urbano 5 Irmãos</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,600;1,400&family=Jost:wght@300;400;500&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+        :root {
+            --verde-escuro: #2d4a2d;
+            --verde-medio: #4a7a4a;
+            --verde-claro: #7ab87a;
+            --creme: #f5f0e8;
+            --creme-escuro: #ede6d6;
+            --terra: #8b6914;
+            --terra-claro: #c4a44a;
+            --branco: #fdfaf5;
+            --texto: #2a2a2a;
+            --texto-suave: #5a5a4a;
+            --radius: 2px;
+            --sombra: 0 4px 32px rgba(45,74,45,0.10);
+        }
+
+        html { scroll-behavior: smooth; }
+
+        body {
+            font-family: 'Jost', sans-serif;
+            font-weight: 300;
+            color: var(--texto);
+            background: var(--branco);
+            overflow-x: hidden;
+        }
+
+        /* ── TIPOGRAFIA ── */
+        h1, h2, h3 { font-family: 'Playfair Display', serif; font-weight: 600; line-height: 1.2; }
+        h1 { font-size: clamp(2.2rem, 5vw, 3.8rem); }
+        h2 { font-size: clamp(1.8rem, 3vw, 2.6rem); color: var(--verde-escuro); }
+        h3 { font-size: 1.25rem; color: var(--verde-escuro); }
+        p  { line-height: 1.8; color: var(--texto-suave); }
+
+        /* ── LAYOUT ── */
+        .container { max-width: 1140px; margin: 0 auto; padding: 0 2rem; }
+        .section   { padding: 100px 0; }
+        .bg-creme  { background: var(--creme); }
+        .text-center { text-align: center; }
+
+        .grid-2 {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 5rem;
+            align-items: center;
+        }
+
+        /* ── DIVISOR DECORATIVO ── */
+        .divisor {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+            margin: 1rem 0 2rem;
+        }
+        .divisor::before, .divisor::after {
+            content: '';
+            flex: 1;
+            height: 1px;
+            background: var(--verde-claro);
+            opacity: 0.4;
+        }
+        .divisor i { color: var(--terra-claro); font-size: 0.9rem; }
+        .text-center .divisor { justify-content: center; }
+        .text-center .divisor::before, .text-center .divisor::after { max-width: 60px; }
+
+        /* ── BOTÃO ── */
+        .btn {
+            display: inline-block;
+            padding: 0.9rem 2.4rem;
+            background: transparent;
+            border: 1.5px solid var(--terra-claro);
+            color: var(--terra-claro);
+            font-family: 'Jost', sans-serif;
+            font-size: 0.85rem;
+            font-weight: 500;
+            letter-spacing: 0.2em;
+            text-transform: uppercase;
+            text-decoration: none;
+            transition: all 0.35s ease;
+            cursor: pointer;
+        }
+        .btn:hover {
+            background: var(--terra-claro);
+            color: var(--branco);
+            letter-spacing: 0.25em;
+        }
+        .btn-verde {
+            border-color: var(--verde-escuro);
+            color: var(--verde-escuro);
+        }
+        .btn-verde:hover {
+            background: var(--verde-escuro);
+            color: var(--branco);
+        }
+        .btn-block { width: 100%; text-align: center; }
+
+        /* ── HEADER ── */
+        #header {
+            position: fixed;
+            top: 0; left: 0; right: 0;
+            z-index: 1000;
+            padding: 1.8rem 0;
+            transition: all 0.4s ease;
+            background: transparent;
+        }
+        #header.scrolled {
+            padding: 1rem 0;
+            background: rgba(253, 250, 245, 0.96);
+            backdrop-filter: blur(8px);
+            box-shadow: 0 1px 0 rgba(45,74,45,0.08);
+        }
+        .header-container {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+        }
+        .logo {
+            font-family: 'Playfair Display', serif;
+            font-size: 1.3rem;
+            color: var(--branco);
+            text-decoration: none;
+            transition: color 0.4s;
+            letter-spacing: 0.02em;
+        }
+        .logo span { color: var(--terra-claro); }
+        #header.scrolled .logo { color: var(--verde-escuro); }
+        .nav-links {
+            list-style: none;
+            display: flex;
+            gap: 2.5rem;
+        }
+        .nav-links a {
+            font-size: 0.8rem;
+            font-weight: 500;
+            letter-spacing: 0.15em;
+            text-transform: uppercase;
+            color: rgba(255,255,255,0.85);
+            text-decoration: none;
+            transition: color 0.3s;
+            position: relative;
+        }
+        .nav-links a::after {
+            content: '';
+            position: absolute;
+            bottom: -4px; left: 0;
+            width: 0; height: 1px;
+            background: var(--terra-claro);
+            transition: width 0.3s;
+        }
+        .nav-links a:hover::after,
+        .nav-links a.active::after { width: 100%; }
+        .nav-links a.active,
+        .nav-links a:hover { color: var(--terra-claro); }
+        #header.scrolled .nav-links a { color: var(--texto-suave); }
+        #header.scrolled .nav-links a.active,
+        #header.scrolled .nav-links a:hover { color: var(--verde-escuro); }
+        .menu-toggle {
+            display: none;
+            background: none;
+            border: none;
+            color: var(--branco);
+            font-size: 1.4rem;
+            cursor: pointer;
+            transition: color 0.3s;
+        }
+        #header.scrolled .menu-toggle { color: var(--verde-escuro); }
+
+        /* ── HERO ── */
+        .hero {
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            position: relative;
+            overflow: hidden;
+            background: var(--verde-escuro);
+        }
+        .hero-bg {
+            position: absolute;
+            inset: 0;
+            background:
+                    radial-gradient(ellipse at 20% 50%, rgba(74,122,74,0.35) 0%, transparent 60%),
+                    radial-gradient(ellipse at 80% 20%, rgba(196,164,74,0.12) 0%, transparent 50%);
+        }
+        /* padrão folha geométrico */
+        .hero-pattern {
+            position: absolute;
+            inset: 0;
+            opacity: 0.04;
+            background-image:
+                    repeating-linear-gradient(45deg, #fff 0, #fff 1px, transparent 0, transparent 50%),
+                    repeating-linear-gradient(-45deg, #fff 0, #fff 1px, transparent 0, transparent 50%);
+            background-size: 40px 40px;
+        }
+        .hero-content {
+            position: relative;
+            z-index: 2;
+            max-width: 680px;
+            padding: 0 2rem;
+            margin: 0 auto;
+            text-align: center;
+            animation: fadeUp 1s ease both;
+        }
+        .hero-eyebrow {
+            font-size: 0.75rem;
+            font-weight: 500;
+            letter-spacing: 0.3em;
+            text-transform: uppercase;
+            color: var(--terra-claro);
+            margin-bottom: 1.2rem;
+            display: block;
+        }
+        .hero-content h1 { color: var(--branco); margin-bottom: 1.5rem; font-style: italic; }
+        .hero-content h1 strong { font-style: normal; color: var(--terra-claro); }
+        .hero-content p {
+            font-size: 1.05rem;
+            color: rgba(245,240,232,0.75);
+            margin-bottom: 2.5rem;
+            font-weight: 300;
+        }
+        .hero-scroll {
+            position: absolute;
+            bottom: 2.5rem;
+            left: 50%;
+            transform: translateX(-50%);
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 0.5rem;
+            color: rgba(255,255,255,0.4);
+            font-size: 0.7rem;
+            letter-spacing: 0.2em;
+            text-transform: uppercase;
+            animation: bounce 2s infinite;
+        }
+        .hero-scroll i { font-size: 1rem; }
+
+        /* ── SOBRE ── */
+        .about-visual {
+            position: relative;
+            height: 480px;
+        }
+        .about-img-main {
+            width: 82%;
+            height: 380px;
+            background: var(--verde-medio);
+            border-radius: 1px;
+            overflow: hidden;
+            position: absolute;
+            right: 0; top: 0;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+        .about-img-main i { font-size: 5rem; color: rgba(255,255,255,0.2); }
+        .about-img-accent {
+            position: absolute;
+            bottom: 0; left: 0;
+            width: 48%;
+            height: 200px;
+            background: var(--creme-escuro);
+            border-radius: 1px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            gap: 0.5rem;
+            text-align: center;
+            padding: 1.5rem;
+            border: 1px solid rgba(196,164,74,0.2);
+        }
+        .about-img-accent .num {
+            font-family: 'Playfair Display', serif;
+            font-size: 3rem;
+            color: var(--verde-escuro);
+            line-height: 1;
+        }
+        .about-img-accent .label {
+            font-size: 0.75rem;
+            letter-spacing: 0.1em;
+            text-transform: uppercase;
+            color: var(--texto-suave);
+        }
+        .about-text p + p { margin-top: 1rem; }
+        .about-text strong { color: var(--verde-escuro); font-weight: 500; }
+        .about-tags {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.6rem;
+            margin-top: 2rem;
+        }
+        .tag {
+            font-size: 0.75rem;
+            letter-spacing: 0.12em;
+            text-transform: uppercase;
+            padding: 0.4rem 1rem;
+            border: 1px solid var(--verde-claro);
+            color: var(--verde-escuro);
+            border-radius: 0;
+        }
+
+        /* ── ATRATIVOS ── */
+        .section-header { margin-bottom: 4rem; }
+        .section-header p { font-size: 1.05rem; color: var(--texto-suave); margin-top: 0.5rem; }
+
+        .cards-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 2px;
+        }
+        .card {
+            background: var(--branco);
+            padding: 3rem 2.5rem;
+            text-align: left;
+            position: relative;
+            overflow: hidden;
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+            border: 1px solid rgba(45,74,45,0.07);
+        }
+        .card::before {
+            content: '';
+            position: absolute;
+            bottom: 0; left: 0;
+            width: 100%; height: 3px;
+            background: linear-gradient(90deg, var(--verde-claro), var(--terra-claro));
+            transform: scaleX(0);
+            transform-origin: left;
+            transition: transform 0.4s ease;
+        }
+        .card:hover { transform: translateY(-6px); box-shadow: var(--sombra); }
+        .card:hover::before { transform: scaleX(1); }
+        .card-icon-wrap {
+            width: 52px; height: 52px;
+            background: var(--creme);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-bottom: 1.8rem;
+            border-radius: 50%;
+        }
+        .card-icon { font-size: 1.3rem; color: var(--verde-medio); }
+        .card h3 { margin-bottom: 0.8rem; }
+        .card p { font-size: 0.95rem; }
+
+        /* ── FAIXA CITAÇÃO ── */
+        .faixa {
+            background: var(--verde-escuro);
+            padding: 5rem 0;
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+        }
+        .faixa::before {
+            content: '"';
+            position: absolute;
+            top: -1rem; left: 50%;
+            transform: translateX(-50%);
+            font-family: 'Playfair Display', serif;
+            font-size: 20rem;
+            line-height: 1;
+            color: rgba(255,255,255,0.03);
+            pointer-events: none;
+        }
+        .faixa blockquote {
+            font-family: 'Playfair Display', serif;
+            font-size: clamp(1.3rem, 2.5vw, 2rem);
+            font-style: italic;
+            color: rgba(245,240,232,0.9);
+            max-width: 800px;
+            margin: 0 auto;
+            line-height: 1.6;
+            position: relative;
+        }
+        .faixa cite {
+            display: block;
+            margin-top: 1.5rem;
+            font-family: 'Jost', sans-serif;
+            font-size: 0.78rem;
+            font-style: normal;
+            letter-spacing: 0.2em;
+            text-transform: uppercase;
+            color: var(--terra-claro);
+        }
+
+        /* ── CONTATO ── */
+        .contact-info h2 { margin-bottom: 0.5rem; }
+        .contact-info > p { margin-bottom: 2.5rem; }
+        .contact-item {
+            display: flex;
+            align-items: flex-start;
+            gap: 1rem;
+            margin-bottom: 1.4rem;
+        }
+        .contact-item-icon {
+            width: 40px; height: 40px; flex-shrink: 0;
+            background: var(--creme);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+        .contact-item-icon i { color: var(--verde-medio); font-size: 0.9rem; }
+        .contact-item span { font-size: 0.95rem; line-height: 1.4; padding-top: 0.6rem; }
+
+        /* ── FORMULÁRIO ── */
+        .form-group { margin-bottom: 1.5rem; }
+        .form-group label {
+            display: block;
+            font-size: 0.75rem;
+            font-weight: 500;
+            letter-spacing: 0.12em;
+            text-transform: uppercase;
+            color: var(--texto-suave);
+            margin-bottom: 0.5rem;
+        }
+        .form-group input,
+        .form-group textarea {
+            width: 100%;
+            padding: 0.85rem 1rem;
+            border: 1px solid rgba(45,74,45,0.2);
+            background: var(--branco);
+            font-family: 'Jost', sans-serif;
+            font-size: 0.95rem;
+            font-weight: 300;
+            color: var(--texto);
+            outline: none;
+            border-radius: 0;
+            transition: border-color 0.3s;
+            resize: none;
+        }
+        .form-group input:focus,
+        .form-group textarea:focus {
+            border-color: var(--verde-medio);
+        }
+        .form-group input::placeholder,
+        .form-group textarea::placeholder { color: rgba(90,90,74,0.4); }
+
+        /* ── FOOTER ── */
+        footer {
+            background: #1a2e1a;
+            padding: 3rem 0;
+        }
+        .footer-container {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            flex-wrap: wrap;
+            gap: 1.5rem;
+        }
+        footer p { color: rgba(245,240,232,0.4); font-size: 0.85rem; }
+        .social-icons { display: flex; gap: 1rem; }
+        .social-icons a {
+            width: 38px; height: 38px;
+            border: 1px solid rgba(255,255,255,0.1);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: rgba(245,240,232,0.5);
+            font-size: 0.9rem;
+            text-decoration: none;
+            transition: all 0.3s;
+        }
+        .social-icons a:hover {
+            border-color: var(--terra-claro);
+            color: var(--terra-claro);
+        }
+
+        /* ── ANIMAÇÕES ── */
+        @keyframes fadeUp {
+            from { opacity: 0; transform: translateY(30px); }
+            to   { opacity: 1; transform: translateY(0); }
+        }
+        @keyframes bounce {
+            0%, 100% { transform: translateX(-50%) translateY(0); }
+            50%       { transform: translateX(-50%) translateY(6px); }
+        }
+        .reveal {
+            opacity: 0;
+            transform: translateY(24px);
+            transition: opacity 0.7s ease, transform 0.7s ease;
+        }
+        .reveal.visible {
+            opacity: 1;
+            transform: none;
+        }
+
+        /* ── RESPONSIVO ── */
+        @media (max-width: 900px) {
+            .grid-2 { grid-template-columns: 1fr; gap: 3rem; }
+            .cards-grid { grid-template-columns: 1fr; }
+            .about-visual { height: 300px; }
+            .about-img-main { width: 90%; height: 260px; }
+            .about-img-accent { width: 55%; height: 160px; bottom: 0; }
+            .nav-links {
+                display: none;
+                flex-direction: column;
+                position: fixed;
+                inset: 0;
+                background: rgba(26,46,26,0.97);
+                align-items: center;
+                justify-content: center;
+                gap: 3rem;
+                z-index: 999;
+            }
+            .nav-links.active { display: flex; }
+            .nav-links a { color: var(--branco) !important; font-size: 1rem; }
+            .menu-toggle { display: block; z-index: 1001; }
+            .footer-container { flex-direction: column; text-align: center; }
+        }
+        @media (max-width: 600px) {
+            .section { padding: 70px 0; }
+            .about-img-accent .num { font-size: 2rem; }
+        }
+    </style>
+</head>
+<body>
+
+<header id="header">
+    <div class="container header-container">
+        <a href="#" class="logo">Sítio Urbano <span>5 Irmãos</span></a>
+        <nav>
+            <ul class="nav-links" id="nav-links">
+                <li><a href="#home" class="active">Início</a></li>
+                <li><a href="#sobre">Quem Somos</a></li>
+                <li><a href="#atrativos">Atrativos</a></li>
+                <li><a href="#contato">Contato</a></li>
+            </ul>
+            <button class="menu-toggle" id="menu-toggle" aria-label="Abrir Menu">
+                <i class="fa-solid fa-bars"></i>
+            </button>
+        </nav>
+    </div>
+</header>
+
+<!-- HERO -->
+<section id="home" class="hero">
+    <div class="hero-bg"></div>
+    <div class="hero-pattern"></div>
+    <div class="hero-content">
+        <span class="hero-eyebrow"><i class="fa-solid fa-leaf"></i> &nbsp; Natureza & Família</span>
+        <h1>Bem-vindo ao<br><strong>Sítio Urbano 5 Irmãos</strong></h1>
+        <p>O aconchego do campo com a conveniência da cidade. O espaço perfeito para o seu lazer com os familiares.</p>
+        <a href="#contato" class="btn">Agende uma Visita</a>
+    </div>
+    <div class="hero-scroll">
+        <span>Explore</span>
+        <i class="fa-solid fa-chevron-down"></i>
+    </div>
+</section>
+
+<!-- SOBRE -->
+<section id="sobre" class="section">
+    <div class="container grid-2">
+        <div class="about-text reveal">
+            <h2>Nossa História</h2>
+            <div class="divisor"><i class="fa-solid fa-seedling"></i></div>
+            <p>O <strong>Sítio Urbano 5 Irmãos</strong> nasceu do sonho compartilhado de uma família que valoriza as boas memórias. Unindo a tranquilidade do ambiente rural à facilidade do acesso urbano, transformamos nosso espaço em um refúgio acolhedor.</p>
+            <p>Seja para passar um final de semana relaxante ou para viver momentos especiais, nosso compromisso é oferecer uma experiência única de conexão com a natureza sem ir longe da cidade.</p>
+            <div class="about-tags">
+                <span class="tag">Família</span>
+                <span class="tag">Natureza</span>
+                <span class="tag">Eventos</span>
+                <span class="tag">Lazer</span>
+            </div>
+        </div>
+        <div class="about-visual reveal">
+            <div class="about-img-main">
+                <i class="fa-solid fa-tree"></i>
+            </div>
+            <div class="about-img-accent">
+                <span class="num">5</span>
+                <span class="label">Irmãos<br>fundadores</span>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- ATRATIVOS -->
+<section id="atrativos" class="section bg-creme">
+    <div class="container">
+        <div class="section-header text-center reveal">
+            <h2>O que Oferecemos</h2>
+            <div class="divisor"><i class="fa-solid fa-star"></i></div>
+            <p>Estrutura completa para o seu conforto e diversão</p>
+        </div>
+        <div class="cards-grid">
+            <div class="card reveal">
+                <div class="card-icon-wrap">
+                    <i class="fa-solid fa-water card-icon"></i>
+                </div>
+                <h3>Área de Lazer</h3>
+                <p>Piscina ampla com área de descanso para aproveitar os dias de sol com total privacidade.</p>
+            </div>
+            <div class="card reveal">
+                <div class="card-icon-wrap">
+                    <i class="fa-solid fa-utensils card-icon"></i>
+                </div>
+                <h3>Espaço Gourmet</h3>
+                <p>Churrasqueira completa, forno a lenha e quiosque estruturado para as suas refeições.</p>
+            </div>
+            <div class="card reveal">
+                <div class="card-icon-wrap">
+                    <i class="fa-solid fa-champagne-glasses card-icon"></i>
+                </div>
+                <h3>Salão de Festas</h3>
+                <p>Ambiente coberto e perfeito para aniversários, casamentos e confraternizações.</p>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- FAIXA CITAÇÃO -->
+<div class="faixa">
+    <div class="container">
+        <blockquote>
+            "Um lugar onde cada visita se torna uma memória afetiva — para quem chega como convidado e parte como família."
+            <cite>— Família 5 Irmãos</cite>
+        </blockquote>
+    </div>
+</div>
+
+<!-- CONTATO -->
+<section id="contato" class="section">
+    <div class="container grid-2">
+        <div class="contact-info reveal">
+            <h2>Fale Conosco</h2>
+            <div class="divisor"><i class="fa-solid fa-envelope-open-text"></i></div>
+            <p>Tem alguma dúvida ou quer reservar uma data? Entre em contato por um dos nossos canais de atendimento.</p>
+            <div class="contact-item">
+                <div class="contact-item-icon"><i class="fa-solid fa-phone"></i></div>
+                <span>(55) 99135-7842</span>
+            </div>
+            <div class="contact-item">
+                <div class="contact-item-icon"><i class="fa-solid fa-envelope"></i></div>
+                <span>sitiourbano5irmaos@gmail.com</span>
+            </div>
+            <div class="contact-item">
+                <div class="contact-item-icon"><i class="fa-solid fa-location-dot"></i></div>
+                <span>Rua Pedro Santini, 1651 - Santa Maria - RS<br>Zona Urbana</span>
+            </div>
+        </div>
+        <div class="contact-form reveal">
+            <form id="form-contato">
+                <div class="form-group">
+                    <label for="nome">Nome</label>
+                    <input type="text" id="nome" required placeholder="Seu nome completo">
+                </div>
+                <div class="form-group">
+                    <label for="email">E-mail</label>
+                    <input type="email" id="email" required placeholder="Seu melhor e-mail">
+                </div>
+                <div class="form-group">
+                    <label for="mensagem">Mensagem</label>
+                    <textarea id="mensagem" rows="5" required placeholder="Como podemos ajudar você?"></textarea>
+                </div>
+                <button type="submit" class="btn btn-verde btn-block">Enviar Mensagem</button>
+            </form>
+        </div>
+    </div>
+</section>
+
+<footer>
+    <div class="container footer-container">
+        <p>&copy; 2026 Sítio Urbano 5 Irmãos. Todos os direitos reservados.</p>
+        <div class="social-icons">
+            <a href="#" aria-label="Facebook"><i class="fa-brands fa-facebook-f"></i></a>
+            <a href="#" aria-label="Instagram"><i class="fa-brands fa-instagram"></i></a>
+            <a href="#" aria-label="WhatsApp"><i class="fa-brands fa-whatsapp"></i></a>
+        </div>
+    </div>
+</footer>
+
+<script>
+    document.addEventListener('DOMContentLoaded', () => {
+
+        // 1. Menu Mobile
+        const menuToggle = document.getElementById('menu-toggle');
+        const navLinks   = document.getElementById('nav-links');
+
+        menuToggle.addEventListener('click', () => {
+            navLinks.classList.toggle('active');
+            const icon = menuToggle.querySelector('i');
+            if (navLinks.classList.contains('active')) {
+                icon.classList.replace('fa-bars', 'fa-xmark');
+            } else {
+                icon.classList.replace('fa-xmark', 'fa-bars');
+            }
+        });
+
+        document.querySelectorAll('.nav-links a').forEach(link => {
+            link.addEventListener('click', () => {
+                navLinks.classList.remove('active');
+                const icon = menuToggle.querySelector('i');
+                icon.classList.replace('fa-xmark', 'fa-bars');
+            });
+        });
+
+        // 2. Scroll: header + link ativo
+        const header   = document.getElementById('header');
+        const sections = document.querySelectorAll('section');
+        const links    = document.querySelectorAll('.nav-links a');
+
+        window.addEventListener('scroll', () => {
+            header.classList.toggle('scrolled', window.scrollY > 50);
+
+            let currentId = '';
+            sections.forEach(s => {
+                if (window.scrollY >= s.offsetTop - 160) currentId = s.id;
+            });
+            links.forEach(l => {
+                l.classList.toggle('active', l.getAttribute('href') === `#${currentId}`);
+            });
+        });
+
+        // 3. Formulário
+        const form = document.getElementById('form-contato');
+        form.addEventListener('submit', e => {
+            e.preventDefault();
+            const nome     = document.getElementById('nome').value;
+            const email    = document.getElementById('email').value;
+            const mensagem = document.getElementById('mensagem').value;
+            if (!nome.trim() || !email.trim() || !mensagem.trim()) {
+                alert('Por favor, preencha todos os campos corretamente.');
+                return;
+            }
+            alert(`Obrigado pelo contato, ${nome}! Sua mensagem foi enviada com sucesso. Responderemos em breve.`);
+            form.reset();
+        });
+
+        // 4. Reveal ao scroll (IntersectionObserver)
+        const reveals = document.querySelectorAll('.reveal');
+        const observer = new IntersectionObserver(entries => {
+            entries.forEach((entry, i) => {
+                if (entry.isIntersecting) {
+                    setTimeout(() => entry.target.classList.add('visible'), i * 80);
+                    observer.unobserve(entry.target);
+                }
+            });
+        }, { threshold: 0.1 });
+        reveals.forEach(el => observer.observe(el));
+
+    });
+</script>
+</body>
+</html>
