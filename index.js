@@ -7,7 +7,6 @@ document.addEventListener('DOMContentLoaded', () => {
     menuToggle.addEventListener('click', () => {
         navLinks.classList.toggle('active');
 
-        // Alterna o ícone entre barras e 'X'
         const icon = menuToggle.querySelector('i');
         if (navLinks.classList.contains('active')) {
             icon.classList.remove('fa-bars');
@@ -34,19 +33,15 @@ document.addEventListener('DOMContentLoaded', () => {
     const sections = document.querySelectorAll('section');
 
     window.addEventListener('scroll', () => {
-        // Altera o tamanho/fundo do header ao rolar
         if (window.scrollY > 50) {
             header.classList.add('scrolled');
         } else {
             header.classList.remove('scrolled');
         }
 
-        // Identifica qual seção está visível na tela e atualiza a classe 'active' no menu
         let currentSectionId = '';
         sections.forEach(section => {
-            const sectionTop = section.offsetTop;
-            const sectionHeight = section.clientHeight;
-            if (window.scrollY >= (sectionTop - 150)) {
+            if (window.scrollY >= (section.offsetTop - 150)) {
                 currentSectionId = section.getAttribute('id');
             }
         });
@@ -59,39 +54,71 @@ document.addEventListener('DOMContentLoaded', () => {
         });
     });
 
+    // 3. Formulário com Web3Forms
     const form = document.getElementById('form-contato');
     const submitBtn = form.querySelector('button[type="submit"]');
+    const feedback = document.getElementById('form-feedback');
+
+    function showFeedback(type, message) {
+        feedback.className = `form-feedback ${type}`;
+        feedback.textContent = message;
+        feedback.style.display = 'block';
+        feedback.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+    }
 
     form.addEventListener('submit', async (e) => {
         e.preventDefault();
 
-        const formData = new FormData(form);
-        formData.append("access_key", "49f53944-e1e8-45b0-8380-94fe5b631e81");
+        const nome     = document.getElementById('nome').value.trim();
+        const whatsapp = document.getElementById('whatsapp').value.trim();
+        const mensagem = document.getElementById('mensagem').value.trim();
+
+        if (!nome || !whatsapp || !mensagem) {
+            showFeedback('error', 'Por favor, preencha todos os campos corretamente.');
+            return;
+        }
 
         const originalText = submitBtn.textContent;
-
-        submitBtn.textContent = "Sending...";
+        submitBtn.textContent = 'Enviando…';
         submitBtn.disabled = true;
+        feedback.style.display = 'none';
+
+        const formData = new FormData(form);
+        formData.append('access_key', '49f53944-e1e8-45b0-8380-94fe5b631e81');
 
         try {
-            const response = await fetch("https://api.web3forms.com/submit", {
-                method: "POST",
+            const response = await fetch('https://api.web3forms.com/submit', {
+                method: 'POST',
                 body: formData
             });
 
             const data = await response.json();
 
             if (response.ok) {
-                alert("Success! Your message has been sent.");
+                showFeedback('success', `Obrigado, ${nome}! Sua mensagem foi enviada com sucesso. Responderemos em breve.`);
                 form.reset();
             } else {
-                alert("Error: " + data.message);
+                showFeedback('error', 'Erro: ' + data.message);
             }
 
         } catch (error) {
-            alert("Something went wrong. Please try again.");
+            showFeedback('error', 'Sem conexão. Verifique sua internet e tente novamente.');
         } finally {
             submitBtn.textContent = originalText;
             submitBtn.disabled = false;
         }
     });
+
+    // 4. Reveal ao scroll
+    const reveals = document.querySelectorAll('.reveal');
+    const observer = new IntersectionObserver(entries => {
+        entries.forEach((entry, i) => {
+            if (entry.isIntersecting) {
+                setTimeout(() => entry.target.classList.add('visible'), i * 80);
+                observer.unobserve(entry.target);
+            }
+        });
+    }, { threshold: 0.1 });
+    reveals.forEach(el => observer.observe(el));
+
+});

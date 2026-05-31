@@ -533,7 +533,6 @@
             </div>
         </div>
         <div class="contact-form reveal">
-            <!-- Substitua SEU_ID_AQUI pelo ID gerado no formspree.io -->
             <form id="form-contato" action="https://formspree.io/f/mredoppp" method="POST">
                 <input type="text" name="_gotcha" style="display:none">
                 <div class="form-feedback" id="form-feedback"></div>
@@ -542,8 +541,8 @@
                     <input type="text" id="nome" name="name" required placeholder="Seu nome completo">
                 </div>
                 <div class="form-group">
-                    <label for="email">E-mail</label>
-                    <input type="email" id="email" name="email" required placeholder="Seu melhor e-mail">
+                    <label for="whatsapp">WhatsApp</label>
+                    <input type="tel" id="whatsapp" name="whatsapp" required placeholder="(XX) 9XXXX-XXXX">
                 </div>
                 <div class="form-group">
                     <label for="mensagem">Mensagem</label>
@@ -569,7 +568,6 @@
 <script>
     document.addEventListener('DOMContentLoaded', () => {
 
-        // 1. Menu Mobile
         const menuToggle = document.getElementById('menu-toggle');
         const navLinks   = document.getElementById('nav-links');
 
@@ -590,7 +588,6 @@
             });
         });
 
-        // 2. Scroll: header + link ativo
         const header   = document.getElementById('header');
         const sections = document.querySelectorAll('section');
         const links    = document.querySelectorAll('.nav-links a');
@@ -606,7 +603,6 @@
             });
         });
 
-        // 3. Formulário com Formspree
         const form      = document.getElementById('form-contato');
         const btnSubmit = document.getElementById('btn-submit');
         const feedback  = document.getElementById('form-feedback');
@@ -622,10 +618,10 @@
             e.preventDefault();
 
             const nome     = document.getElementById('nome').value.trim();
-            const email    = document.getElementById('email').value.trim();
+            const whatsapp = document.getElementById('whatsapp').value.trim();
             const mensagem = document.getElementById('mensagem').value.trim();
 
-            if (!nome || !email || !mensagem) {
+            if (!nome || !whatsapp || !mensagem) {
                 showFeedback('error', 'Por favor, preencha todos os campos corretamente.');
                 return;
             }
@@ -659,7 +655,6 @@
             }
         });
 
-        // 4. Reveal ao scroll
         const reveals = document.querySelectorAll('.reveal');
         const observer = new IntersectionObserver(entries => {
             entries.forEach((entry, i) => {
