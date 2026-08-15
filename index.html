@@ -31,6 +31,7 @@
         body {
             font-family: 'Jost', sans-serif;
             font-weight: 300;
+            font-size: 1.3rem;
             color: var(--texto);
             background: var(--branco);
             overflow-x: hidden;
@@ -205,7 +206,7 @@
             animation: fadeUp 1s ease both;
         }
         .hero-eyebrow {
-            font-size: 0.75rem;
+            font-size: 0.975rem;
             font-weight: 500;
             letter-spacing: 0.3em;
             text-transform: uppercase;
@@ -216,10 +217,10 @@
         .hero-content h1 { color: var(--branco); margin-bottom: 1.5rem; font-style: italic; }
         .hero-content h1 strong { font-style: normal; color: var(--terra-claro); }
         .hero-content p {
-            font-size: 1.05rem;
-            color: rgba(245,240,232,0.75);
+            font-size: 1.365rem;
             margin-bottom: 2.5rem;
             font-weight: 300;
+            color: var(--branco);
         }
         .hero-scroll {
             position: absolute;
@@ -231,7 +232,7 @@
             align-items: center;
             gap: 0.5rem;
             color: rgba(255,255,255,0.4);
-            font-size: 0.7rem;
+            font-size: 0.91rem;
             letter-spacing: 0.2em;
             text-transform: uppercase;
             animation: bounce 2s infinite;
@@ -265,20 +266,20 @@
             font-size: 3rem; color: var(--verde-escuro); line-height: 1;
         }
         .about-img-accent .label {
-            font-size: 0.75rem; letter-spacing: 0.1em;
-            text-transform: uppercase; color: var(--texto-suave);
+            font-size: 1.25rem; letter-spacing: 0.02em; line-height: 1.5;
+            color: var(--texto-suave);
         }
         .about-text p + p { margin-top: 1rem; }
         .about-text strong { color: var(--verde-escuro); font-weight: 500; }
         .about-tags { display: flex; flex-wrap: wrap; gap: 0.6rem; margin-top: 2rem; }
         .tag {
-            font-size: 0.75rem; letter-spacing: 0.12em; text-transform: uppercase;
+            font-size: 0.975rem; letter-spacing: 0.12em; text-transform: uppercase;
             padding: 0.4rem 1rem; border: 1px solid var(--verde-claro);
             color: var(--verde-escuro); border-radius: 0;
         }
 
         .section-header { margin-bottom: 4rem; }
-        .section-header p { font-size: 1.05rem; color: var(--texto-suave); margin-top: 0.5rem; }
+        .section-header p { font-size: 1.365rem; color: var(--texto-suave); margin-top: 0.5rem; }
 
         .cards-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 2px; }
         .card {
@@ -302,7 +303,7 @@
         }
         .card-icon { font-size: 1.3rem; color: var(--verde-medio); }
         .card h3 { margin-bottom: 0.8rem; }
-        .card p { font-size: 0.95rem; }
+        .card p { font-size: 1.235rem; }
 
         .faixa {
             background: var(--verde-escuro); padding: 5rem 0;
@@ -322,7 +323,7 @@
         }
         .faixa cite {
             display: block; margin-top: 1.5rem;
-            font-family: 'Jost', sans-serif; font-size: 0.78rem;
+            font-family: 'Jost', sans-serif; font-size: 1.014rem;
             font-style: normal; letter-spacing: 0.2em;
             text-transform: uppercase; color: var(--terra-claro);
         }
@@ -336,11 +337,11 @@
             display: flex; align-items: center; justify-content: center;
         }
         .contact-item-icon i { color: var(--verde-medio); font-size: 0.9rem; }
-        .contact-item span { font-size: 0.95rem; line-height: 1.4; padding-top: 0.6rem; }
+        .contact-item span { font-size: 1.235rem; line-height: 1.4; padding-top: 0.6rem; }
 
         .form-group { margin-bottom: 1.5rem; }
         .form-group label {
-            display: block; font-size: 0.75rem; font-weight: 500;
+            display: block; font-size: 0.975rem; font-weight: 500;
             letter-spacing: 0.12em; text-transform: uppercase;
             color: var(--texto-suave); margin-bottom: 0.5rem;
         }
@@ -349,7 +350,7 @@
             width: 100%; padding: 0.85rem 1rem;
             border: 1px solid rgba(45,74,45,0.2);
             background: var(--branco); font-family: 'Jost', sans-serif;
-            font-size: 0.95rem; font-weight: 300; color: var(--texto);
+            font-size: 1.235rem; font-weight: 300; color: var(--texto);
             outline: none; border-radius: 0; transition: border-color 0.3s; resize: none;
         }
         .form-group input:focus,
@@ -359,7 +360,7 @@
 
         .form-feedback {
             display: none; padding: 1rem 1.2rem; border-radius: 2px;
-            font-size: 0.9rem; margin-bottom: 1.2rem; font-weight: 400;
+            font-size: 1.17rem; margin-bottom: 1.2rem; font-weight: 400;
         }
         .form-feedback.success {
             background: rgba(74,122,74,0.1);
@@ -375,7 +376,7 @@
             display: flex; align-items: center;
             justify-content: space-between; flex-wrap: wrap; gap: 1.5rem;
         }
-        footer p { color: rgba(245,240,232,0.4); font-size: 0.85rem; }
+        footer p { color: rgba(245,240,232,0.4); font-size: 1.105rem; }
         .social-icons { display: flex; gap: 1rem; }
         .social-icons a {
             width: 38px; height: 38px;
@@ -444,7 +445,7 @@
     <div class="hero-content">
         <span class="hero-eyebrow"><i class="fa-solid fa-leaf"></i> &nbsp; Natureza & Família</span>
         <h1>Bem-vindo ao<br><strong>Sítio Urbano 5 Irmãos</strong></h1>
-        <p>O aconchego do campo com a conveniência da cidade. O espaço perfeito para o seu lazer com os familiares.</p>
+        <p>O aconchego do Campo com a conveniência da Cidade. O espaço ideal para o seu lazer com os familiares e amigos.</p>
         <a href="#contato" class="btn">Agende uma Visita</a>
     </div>
     <div class="hero-scroll">
@@ -458,20 +459,28 @@
         <div class="about-text reveal">
             <h2>Nossa História</h2>
             <div class="divisor"><i class="fa-solid fa-seedling"></i></div>
-            <p>O <strong>Sítio Urbano 5 Irmãos</strong> nasceu do sonho compartilhado de uma família que valoriza as boas memórias. Unindo a tranquilidade do ambiente rural à facilidade do acesso urbano, transformamos nosso espaço em um refúgio acolhedor.</p>
-            <p>Seja para passar um final de semana relaxante ou para viver momentos especiais, nosso compromisso é oferecer uma experiência única de conexão com a natureza sem ir longe da cidade.</p>
+            <p>O <strong>Sítio Urbano 5 Irmãos</strong> nasceu da União Matrimonial de Marciano e Marta, 5 filhos e um sonho partilhado: um lugar de encontros, reencontros, alegrias e boas lembranças, consciliando a obra humana à Obra de Deus. Foram 15 anos preparando um ambiente diferenciado para receber aqueles que buscam mais que uma simples refeição.</p>
+            <p> Conforto, natureza, criações, açude, pomar, horta, instalações rurais. Compondo um ambiente seleto que agrega nuances urbanas e rurais. O Sítio Urbano 5 Irmãos: um refúgio dentro do Urbano, seja de dia ou à noite, oferecendo uma experiência diferenciada de ambiente e lazer. </p>
             <div class="about-tags">
                 <span class="tag">Família</span>
                 <span class="tag">Natureza</span>
-                <span class="tag">Eventos</span>
+                <span class="tag">Caminhos</span>
+                <span class="tag">Jantar</span>
+                <span class="tag">Café Caseiro</span>
                 <span class="tag">Lazer</span>
+                <span class="tag">Estar</span>
+                <span class="tag">Amigos</span>
+                <span class="tag">Animais</span>
+                <span class="tag">Horta</span>
+                <span class="tag">Pomar</span>
+                <span class="tag">Jardim</span>
             </div>
         </div>
         <div class="about-visual reveal">
             <div class="about-img-main"><i class="fa-solid fa-tree"></i></div>
             <div class="about-img-accent">
-                <span class="num">5</span>
-                <span class="label">Irmãos<br>fundadores</span>
+                <span class="num"></span>
+                <span class="label">Condição de Acesso: Agendamento prévio para que tudo esteja preparado para recebe-los. <br> Com amor e aconchego. </span>
             </div>
         </div>
     </div>
@@ -508,7 +517,7 @@
     <div class="container">
         <blockquote>
             "Um lugar onde cada visita se torna uma memória afetiva — para quem chega como convidado e parte como família."
-            <cite>— Família 5 Irmãos</cite>
+            — Família 5 Irmãos
         </blockquote>
     </div>
 </div>
@@ -520,8 +529,8 @@
             <div class="divisor"><i class="fa-solid fa-envelope-open-text"></i></div>
             <p>Tem alguma dúvida ou quer reservar uma data? Entre em contato por um dos nossos canais de atendimento.</p>
             <div class="contact-item">
-                <div class="contact-item-icon"><i class="fa-solid fa-phone"></i></div>
-                <span>(55) 99135-7842</span>
+                <div class="contact-item-icon"><i class="fa-brands fa-whatsapp"></i></div>
+                <span>(55) 99126-6984</span>
             </div>
             <div class="contact-item">
                 <div class="contact-item-icon"><i class="fa-solid fa-envelope"></i></div>
@@ -543,6 +552,10 @@
                 <div class="form-group">
                     <label for="whatsapp">WhatsApp</label>
                     <input type="tel" id="whatsapp" name="whatsapp" required placeholder="(XX) 9XXXX-XXXX">
+                </div>
+                <div class="form-group">
+                    <label for="municipio">Município</label>
+                    <input type="text" id="municipio" name="municipio" required placeholder="Sua cidade">
                 </div>
                 <div class="form-group">
                     <label for="mensagem">Mensagem</label>
